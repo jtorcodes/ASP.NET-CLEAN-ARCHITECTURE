@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Server/" />
+  <Folder Name="/Server/src/">
+    <Project Path="Server/src/Application/Application.csproj" />
+    <Project Path="Server/src/Domain/Domain.csproj" />
+    <Project Path="Server/src/Infrastructure/Infrastructure.csproj" />
+    <Project Path="Server/src/Presentation/Presentation.csproj" />
+  </Folder>
+</Solution>
