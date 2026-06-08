@@ -1,9 +1,10 @@
-using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using Server.Application.Common;
 using Server.Application.Features.Users.Commands.CreateUser;
 using Server.Application.Features.Users.Commands.UpdateUser;
 using Server.Application.Features.Users.Queries.GetUserById;
 using Server.Application.Features.Users.Queries.GetUsers;
+using Server.Application.Interfaces;
 using Server.Presentation.Extensions;
 
 namespace Server.Presentation.Controllers;
@@ -12,26 +13,26 @@ namespace Server.Presentation.Controllers;
 [ApiController]
 public class UserController : ControllerBase
 {
-    private readonly ISender _mediator;
+    private readonly IRequestDispatcher _dispatcher;
 
-    public UserController(ISender mediator)
+    public UserController(IRequestDispatcher dispatcher)
     {
-        _mediator = mediator;
+        _dispatcher = dispatcher;
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetAll([AsParameters] GetUsersQuery query, CancellationToken token)
-        => (await _mediator.Send(query, token)).ToActionResult();
+    public async Task<IActionResult> GetAll([FromQuery] GetUsersQuery query, CancellationToken token)
+        => (await _dispatcher.Dispatch(query, token)).ToActionResult();
 
     [HttpGet("{id:guid}")]
     public async Task<IActionResult> GetById(Guid id, CancellationToken token)
-        => (await _mediator.Send(new GetUserByIdQuery(id), token)).ToActionResult();
+        => (await _dispatcher.Dispatch(new GetUserByIdQuery(id), token)).ToActionResult();
 
     [HttpPost]
     public async Task<IActionResult> Create(CreateUserCommand request, CancellationToken token)
-        => (await _mediator.Send(request, token)).ToActionResult();
+        => (await _dispatcher.Dispatch(request, token)).ToActionResult();
 
     [HttpPut("{id:guid}")]
     public async Task<IActionResult> Update(Guid id, UpdateUserCommand request, CancellationToken token)
-        => (await _mediator.Send(request with { Id = id }, token)).ToActionResult();
+        => (await _dispatcher.Dispatch(request with { Id = id }, token)).ToActionResult();
 }

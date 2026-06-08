@@ -1,5 +1,5 @@
-using MediatR;
 using Server.Application.Common;
+using Server.Application.Interfaces;
 
 namespace Server.Application.Features.Users.Commands.UpdateUser;
 

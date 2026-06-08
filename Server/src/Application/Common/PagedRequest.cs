@@ -1,4 +1,3 @@
-using MediatR;
 using Server.Application.Interfaces;
 using Server.Domain.Enums;
 

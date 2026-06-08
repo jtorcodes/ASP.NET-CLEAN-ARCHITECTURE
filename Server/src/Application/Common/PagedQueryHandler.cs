@@ -1,5 +1,3 @@
-using AutoMapper;
-using MediatR;
 using Server.Application.Interfaces;
 
 namespace Server.Application.Common;
@@ -7,17 +5,15 @@ namespace Server.Application.Common;
 public abstract class PagedQueryHandler<TEntity, TQuery, TDto> : IRequestHandler<TQuery, Result<PagedResult<TDto>>>
     where TQuery : class, IPagedRequest, IRequest<Result<PagedResult<TDto>>>
 {
-    private readonly IMapper _mapper;
-
-    protected PagedQueryHandler(IMapper mapper) => _mapper = mapper;
-
     protected abstract Task<PagedResult<TEntity>> GetPagedAsync(
-        TQuery request, CancellationToken cancellationToken);
+        TQuery request, CancellationToken token);
 
-    public async Task<Result<PagedResult<TDto>>> Handle( TQuery request, CancellationToken cancellationToken)
+    protected abstract TDto Map(TEntity entity);
+
+    public async Task<Result<PagedResult<TDto>>> Handle(TQuery request, CancellationToken token)
     {
-        var paged = await GetPagedAsync(request, cancellationToken);
-        var mappedItems = _mapper.Map<List<TDto>>(paged.Items);
+        var paged = await GetPagedAsync(request, token);
+        var mappedItems = paged.Items.Select(Map).ToList();
         return Result<PagedResult<TDto>>.Success(
             new PagedResult<TDto>(mappedItems, paged.TotalCount, paged.PageNumber, paged.PageSize));
     }

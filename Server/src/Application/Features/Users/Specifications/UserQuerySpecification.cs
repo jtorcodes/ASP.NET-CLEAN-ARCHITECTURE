@@ -1,4 +1,4 @@
-using Ardalis.Specification;
+using Server.Application.Common;
 using Server.Application.Features.Users.Queries.GetUsers;
 using Server.Domain.Enums;
 using Server.Domain.Models;
@@ -13,7 +13,7 @@ public class UserQuerySpecification : Specification<User>
         if (!string.IsNullOrWhiteSpace(query.SearchValue))
         {
             var search = query.SearchValue.Trim().ToLowerInvariant();
-            Query.Where(u =>
+            Where(u =>
                 u.UserName.ToLower().Contains(search) ||
                 u.Email.ToLower().Contains(search));
         }
@@ -24,12 +24,12 @@ public class UserQuerySpecification : Specification<User>
         switch (query.SortBy?.ToLowerInvariant())
         {
             case "email":
-                if (ascending) Query.OrderBy(u => u.Email);
-                else Query.OrderByDescending(u => u.Email);
+                if (ascending) OrderBy(u => u.Email);
+                else OrderByDescending(u => u.Email);
                 break;
             default:
-                if (ascending) Query.OrderBy(u => u.UserName);
-                else Query.OrderByDescending(u => u.UserName);
+                if (ascending) OrderBy(u => u.UserName);
+                else OrderByDescending(u => u.UserName);
                 break;
         }
     }

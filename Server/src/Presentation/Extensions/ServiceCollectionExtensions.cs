@@ -1,12 +1,10 @@
-using AutoMapper;
 using FluentValidation;
-using MediatR;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Logging.Abstractions;
-using Server.Application.Behaviors;
-using Server.Application.Features.Users.CreateUser;
-using Server.Application.Features.Users.Mappers;
+using Microsoft.Extensions.DependencyInjection;
+using Server.Application.Common;
+using Server.Application.Features.Users.Commands.CreateUser;
 using Server.Application.Interfaces;
+using Server.Application.Interfaces.Repository;
 using Server.Infrastructure.Persistence;
 using Server.Infrastructure.Persistence.Repositories;
 using Server.Infrastructure.Services;
@@ -32,12 +30,8 @@ public static class ServiceCollectionExtensions
     public static IServiceCollection AddApplicationServices(this IServiceCollection services)
     {
         services.AddValidatorsFromAssembly(typeof(CreateUserCommand).Assembly);
-        services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));
-        services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(CreateUserCommand).Assembly));
-        services.AddSingleton<IMapper>(_ => new MapperConfiguration(cfg =>
-        {
-            cfg.AddProfile<UserProfile>();
-        }, NullLoggerFactory.Instance).CreateMapper());
+        services.AddScoped<IRequestDispatcher, RequestDispatcher>();
+        services.AddRequestHandlers();
 
         return services;
     }
