@@ -1,17 +1,20 @@
 using Server.Application.Common;
 using Server.Application.Interfaces;
 using Server.Application.Interfaces.Repository;
+using Server.Application.Interfaces.Services;
 
 namespace Server.Application.Features.Users.Commands.UpdateUser;
 
-public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Result>
+public class UpdateUserHandler : IRequestHandler<UpdateUserCommand, Result>
 {
     private readonly IUserRepository _userRepository;
+    private readonly IUnitOfWork _unitOfWork;
     private readonly IPasswordHasher _passwordHasher;
 
-    public UpdateUserCommandHandler(IUserRepository userRepository, IPasswordHasher passwordHasher)
+    public UpdateUserHandler(IUserRepository userRepository, IUnitOfWork unitOfWork, IPasswordHasher passwordHasher)
     {
         _userRepository = userRepository;
+        _unitOfWork = unitOfWork;
         _passwordHasher = passwordHasher;
     }
 
@@ -39,7 +42,12 @@ public class UpdateUserCommandHandler : IRequestHandler<UpdateUserCommand, Resul
             user.PasswordSalt = passwordSalt;
         }
 
-        await _userRepository.UpdateAsync(user, token);
+        _unitOfWork.Update(user);
+        var changes = await _unitOfWork.SaveChangesAsync(token);
+        if (changes == 0)
+        {
+            return Result.Failure("No changes were made.", ResultErrorCode.BadRequest);
+        }
 
         return Result.Success();
     }

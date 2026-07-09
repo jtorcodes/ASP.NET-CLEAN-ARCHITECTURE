@@ -2,9 +2,9 @@ using FluentValidation;
 
 namespace Server.Application.Features.Users.Commands.UpdateUser;
 
-public class UpdateUserCommandValidator : AbstractValidator<UpdateUserCommand>
+public class UpdateUserValidator : AbstractValidator<UpdateUserCommand>
 {
-    public UpdateUserCommandValidator()
+    public UpdateUserValidator()
     {
         RuleFor(command => command.Email)
             .NotEmpty()

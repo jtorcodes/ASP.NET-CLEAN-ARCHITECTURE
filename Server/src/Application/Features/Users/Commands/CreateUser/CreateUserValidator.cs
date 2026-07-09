@@ -2,9 +2,9 @@ using FluentValidation;
 
 namespace Server.Application.Features.Users.Commands.CreateUser;
 
-public class CreateUserCommandValidator : AbstractValidator<CreateUserCommand>
+public class CreateUserValidator : AbstractValidator<CreateUserCommand>
 {
-    public CreateUserCommandValidator()
+    public CreateUserValidator()
     {
         RuleFor(command => command.Email)
             .NotEmpty()

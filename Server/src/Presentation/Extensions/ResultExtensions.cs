@@ -50,6 +50,7 @@ public static class ResultExtensions
         {
             ResultErrorCode.NotFound => StatusCodes.Status404NotFound,
             ResultErrorCode.Conflict => StatusCodes.Status409Conflict,
+            ResultErrorCode.Unauthorized => StatusCodes.Status401Unauthorized,
             _ => StatusCodes.Status400BadRequest
         };
 
@@ -57,6 +58,7 @@ public static class ResultExtensions
         {
             ResultErrorCode.NotFound => "Resource not found",
             ResultErrorCode.Conflict => "Conflict",
+            ResultErrorCode.Unauthorized => "Unauthorized",
             _ => "Bad request"
         };
 

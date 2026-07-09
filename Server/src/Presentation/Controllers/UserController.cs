@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using Server.Application.Common;
+using Microsoft.AspNetCore.Authorization;
 using Server.Application.Features.Users.Commands.CreateUser;
 using Server.Application.Features.Users.Commands.UpdateUser;
 using Server.Application.Features.Users.Queries.GetUserById;
@@ -11,6 +11,7 @@ namespace Server.Presentation.Controllers;
 
 [Route("api/[controller]")]
 [ApiController]
+[Authorize]
 public class UserController : ControllerBase
 {
     private readonly IRequestDispatcher _dispatcher;

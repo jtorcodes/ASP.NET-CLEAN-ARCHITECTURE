@@ -1,6 +1,7 @@
 using Server.Application.Common;
 using Server.Application.Interfaces;
 using Server.Application.Interfaces.Repository;
+using Server.Application.Interfaces.Services;
 using Server.Domain.Models;
 
 namespace Server.Application.Features.Users.Commands.CreateUser;
@@ -8,11 +9,13 @@ namespace Server.Application.Features.Users.Commands.CreateUser;
 public class CreateUserHandler : IRequestHandler<CreateUserCommand, Result<Guid>>
 {
     private readonly IUserRepository _userRepository;
+    private readonly IUnitOfWork _unitOfWork;
     private readonly IPasswordHasher _passwordHasher;
 
-    public CreateUserHandler(IUserRepository userRepository, IPasswordHasher passwordHasher)
+    public CreateUserHandler(IUserRepository userRepository, IUnitOfWork unitOfWork, IPasswordHasher passwordHasher)
     {
         _userRepository = userRepository;
+        _unitOfWork = unitOfWork;
         _passwordHasher = passwordHasher;
     }
 
@@ -35,7 +38,12 @@ public class CreateUserHandler : IRequestHandler<CreateUserCommand, Result<Guid>
             PasswordSalt = passwordSalt
         };
 
-        await _userRepository.AddAsync(user, token);
+        _unitOfWork.Add(user);
+        var changes = await _unitOfWork.SaveChangesAsync(token);
+        if (changes == 0)
+        {
+            return Result<Guid>.Failure("No changes were made.", ResultErrorCode.BadRequest);
+        }
 
         return Result<Guid>.Success(user.Id);
     }

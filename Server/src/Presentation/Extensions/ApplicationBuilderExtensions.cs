@@ -8,8 +8,9 @@ public static class ApplicationBuilderExtensions
     {
         app.UseMiddleware<GlobalExceptionMiddleware>();
         app.UseHttpsRedirection();
-        app.UseAuthorization();
         app.UseRouting();
+        app.UseAuthentication();
+        app.UseAuthorization();
         app.UseEndpoints(endpoints => endpoints.MapControllers());
 
         return app;

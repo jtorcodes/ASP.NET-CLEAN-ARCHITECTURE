@@ -5,7 +5,8 @@ public enum ResultErrorCode
     Validation,
     NotFound,
     Conflict,
-    BadRequest
+    BadRequest,
+    Unauthorized
 }
 
 public class Result

@@ -50,18 +50,6 @@ public class UserRepository : IUserRepository
             .FirstOrDefaultAsync(token);
     }
 
-    public async Task AddAsync(User user, CancellationToken token)
-    {
-        await _dataContext.Users.AddAsync(user, token);
-        await _dataContext.SaveChangesAsync(token);
-    }
-
-    public async Task UpdateAsync(User user, CancellationToken token)
-    {
-        _dataContext.Users.Update(user);
-        await _dataContext.SaveChangesAsync(token);
-    }
-
     private IQueryable<User> ApplySpecification(ISpecification<User> specification)
     {
         return SpecificationEvaluator.GetQuery(_dataContext.Users.AsQueryable(), specification);
