@@ -114,14 +114,14 @@ The `Server/src/Presentation/appsettings.Development.json` file includes the loc
 ### Recommended commands
 
 ```powershell
-cd "c:\Users\Myhr Grace\Desktop\Codes\Active\ASP.NET-CLEAN-ARCHITECTURE\Server\src\Presentation"
+cd "<path-to-repo>\Server\src\Presentation"
 dotnet run
 ```
 
 If migrations are needed:
 
 ```powershell
-cd "c:\Users\Myhr Grace\Desktop\Codes\Active\ASP.NET-CLEAN-ARCHITECTURE\Server\src\Infrastructure"
+cd "<path-to-repo>\Server\src\Infrastructure"
 dotnet ef database update --project "..\Infrastructure\Infrastructure.csproj" --startup-project "..\Presentation\Presentation.csproj"
 ```
 
